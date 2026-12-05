@@ -1,36 +1,53 @@
-# Spotify Top 50 Songs - Dataset
+# Are Hit Songs Getting Shorter?
 
-This repository contains the code to extract and collect the data from several countries playlist's Top 50 Songs from Spotify
+An example data story for the [Answering a Research Question with Data Lab](https://gormes-epic.github.io/#Foundations-of-AI/Answering-a-Research-Question-with-Data-Lab) in Foundations of AI. Use it as a model for what a finished lab looks like.
 
-## Links
-- [Kaggle - Dataset](https://www.kaggle.com/datasets/anxods/spotify-top-50-playlist-songs-anxods)
+## The Research Question
 
-- [Bump chart visualization made in Tableau - Top 15 Songs Worldwide (last month)](https://public.tableau.com/app/profile/anxo.d.az.sande/viz/Top15SongsWorldwidelastmonth/Top15songs)
+**Are songs that make Spotify's Top 50 charts today shorter than hit songs from earlier years?**
 
-## How?
+**Short answer:** Yes. Hits released in 2022–2024 are about 25 seconds shorter than hits from the 2010s, and 44% of them are under three minutes. The drop shows up on all 10 charts in the data. The data shows *that* songs got shorter, but not *why*.
 
-> The ***esd.extract_data*** function retrieves songs from a Spotify playlist using the Spotify API. It checks if the playlist has already been processed for the current day and, if not, extracts song information such as name, artist, popularity, duration, and more. The function then stores this data in a CSV file, appending it.
+## What's Inside
 
-This function is called several times in the script stored in *src/main.py*, one per each country in the following list: United States 🇺🇸, Spain 🇪🇸, United Kingdom 🇬🇧, Italy 🇮🇹, France 🇫🇷, Mexico 🇲🇽, Argentina 🇦🇷, Japan 🇯🇵, South Korea 🇰🇷.
+| File | What it is |
+| --- | --- |
+| [`Spotify-Data-Story-Example.ipynb`](Spotify-Data-Story-Example.ipynb) | The notebook. Open it here on GitHub to read it, charts included |
+| `Spotify-Data-Story-Example.html` | The same notebook as a web page. Download it and open it in a browser |
+| `data/` | One CSV file per chart: 9 countries plus Global |
 
-## What?
+The notebook follows the same steps as the lab:
 
-- date (Date): when the data is collected (yyyy-mm-dd format)
-- position (Integer): the position in the Spotify playlist (1 through 50)
-- song (String): name of the song
-- artist (String): name of the artist(s) of the song. If several, they will be separated with a &
-- popularity (Integer): metric given by Spotify's API to rate how popular a song actually is
-- duration_ms (Integer): duration of the song in milliseconds
-- album_type (String): single/album...
-- total_tracks (Integer): number of tracks in the record
-- release_date (Date): when was the song released
-- is_explicit (Boolean): True/False
-- album_cover_url (String): URL containing the image of the album cover of the song
+1. **Research question:** one specific, testable question
+2. **Data:** loading the 10 CSV files and exploring them
+3. **Cleaning:** a cleaning log that lists every change and why
+4. **Analysis:** `groupby`, a pivot table, and correlation
+5. **Data story:** three charts that go from context, to pattern, to why it matters
+6. **Conclusion:** the answer, correlation vs. causation, and limitations
 
-## When?
+## The Data
 
-The script is set to start executing daily at around 09:15 UTC (11:15 CEST) through an scheduled workflow via Github Workflows, although there may be some delay ([read this for reference](https://www.rockyourcode.com/til-github-actions-on-cron-job-might-be-late/)). 
+The data comes from the [Spotify Top 50 Playlist Songs](https://www.kaggle.com/datasets/anxods/spotify-top-50-playlist-songs-anxods) dataset on Kaggle, created by anxods. It saved Spotify's Top 50 playlist every day from **May 18, 2023 to November 27, 2024** for the USA, UK, Spain, Italy, France, Mexico, Argentina, Japan, South Korea, and the Global chart.
 
-## Why?
+Each row is one song at one position on one day's chart. The notebook uses these columns:
 
-Why not
+| Column | Meaning |
+| --- | --- |
+| `date` | The day of the chart |
+| `position` | The song's spot on the chart, 1 to 50 |
+| `song` | The song's name |
+| `artist` | The artist(s), separated by `&` |
+| `popularity` | Spotify's popularity score, 0 to 100 |
+| `duration_ms` | The song's length in milliseconds |
+| `release_date` | When the song came out |
+
+## Run It Yourself
+
+1. Clone this repository and open the folder in VS Code.
+2. Create and activate a virtual environment, then install the libraries:
+
+    ```
+    pip install -r requirements.txt
+    ```
+
+3. Open `Spotify-Data-Story-Example.ipynb` and choose **Run All**. Keep the `data` folder next to the notebook.
